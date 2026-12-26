@@ -141,7 +141,7 @@ jobs:
       - name: Install distribution dependencies
         run: |
           pacman -Syu --noconfirm --needed base-devel python python-pillow playerctl fontconfig ttf-dejavu
-          useradd -m builder
+          id -u builder >/dev/null 2>&1 || useradd -m builder
           chown -R builder:builder "$GITHUB_WORKSPACE"
       - name: Build native package
         run: |
