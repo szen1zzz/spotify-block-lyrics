@@ -34,6 +34,8 @@ The window launcher supports URxvt, Kitty, Alacritty, and XTerm. A separate term
 
 ## Installation
 
+Installation instructions are available for [Debian, Ubuntu, Parrot OS, NixOS, and Arch Linux](docs/installation.md). Download packages and source archives from [Releases](https://github.com/szen1zzz/spotify-block-lyrics/releases).
+
 On Arch Linux, install the system requirements:
 
 ```bash

@@ -17,6 +17,8 @@ import urllib.request
 from functools import lru_cache
 from pathlib import Path
 
+from . import __version__
+
 try:
     from PIL import Image, ImageDraw, ImageFont
 except ImportError:
@@ -107,6 +109,9 @@ def render(text, scale=1, wide=2, compact=False):
 
 @lru_cache(maxsize=1)
 def detail_font_path():
+    configured = os.environ.get("SPOTIFY_BLOCK_LYRICS_FONT")
+    if configured and Path(configured).is_file():
+        return configured
     for name in [
         "/usr/share/fonts/noto/NotoSansMono-Bold.ttf",
         "/usr/share/fonts/TTF/DejaVuSansMono-Bold.ttf",
@@ -317,7 +322,7 @@ class Stream:
         request = urllib.request.Request(
             url,
             headers={
-                "User-Agent": "SpotifyBlockLyrics/0.1.0 (https://github.com/szen1zzz/spotify-block-lyrics)"
+                "User-Agent": f"SpotifyBlockLyrics/{__version__} (https://github.com/szen1zzz/spotify-block-lyrics)"
             },
         )
         try:
