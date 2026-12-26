@@ -14,7 +14,7 @@
 | Startup behavior | Does not install a background service, automatic updater, login startup entry, or network listener |
 | Privileges | Runs as the current user; administrative privileges are only needed when the user chooses system package installation |
 
-HTTPS requests use Python's normal certificate validation. Standard system proxy settings and HTTPS redirects can affect the actual network route. The project does not operate a lyrics proxy or telemetry service. LRCLIB can observe request metadata, including the network address from which requests arrive.
+HTTPS connections use Python's normal certificate validation and a fixed LRCLIB host. Unexpected API paths and redirects are rejected. The application does not read HTTP proxy environment variables; operating system routing or external proxy wrappers may still affect the network route. The project does not operate a lyrics proxy or telemetry service. LRCLIB can observe request metadata, including the network address from which requests arrive.
 
 Track data received from Spotify and lyric text received from LRCLIB are treated as display data. They are not passed to a shell as commands. The renderer removes terminal control sequences from displayed text. Network reads are bounded and requests have timeouts.
 
@@ -77,6 +77,12 @@ Verification should identify this repository, its distribution workflow, and the
 | Build attestations | Recorded build origin and artifact digest | Do not prove benign behavior or byte reproducibility |
 
 GitHub Actions are pinned to commit SHAs. Attestations are generated only for trusted runs on the default branch. Pull request runs do not generate release attestations. Tokens are provided by GitHub at build time and are not included in application packages.
+
+## Known dependency advisory
+
+The dependency audit reports [CVE-2026-137940](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9) in Pillow, with no patched version listed when assessed. The affected ImageMath integer arithmetic is not imported or used by this application. The application creates grayscale glyph canvases and does not open image files or evaluate ImageMath expressions.
+
+A narrowly scoped, time limited exception for Pillow 13.0.0 is documented in [dependency exceptions](dependency-exceptions.md). The raw audit report retains the advisory. A policy check rejects other findings, expired exceptions, and changes to the approved Pillow API usage. This is a reachability assessment, not a claim that Pillow itself has been fixed.
 
 ## Independent review
 

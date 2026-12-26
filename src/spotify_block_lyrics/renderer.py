@@ -2,6 +2,7 @@
 
 import bisect
 import curses
+import http.client
 import json
 import os
 import queue
@@ -11,9 +12,7 @@ import textwrap
 import threading
 import time
 import unicodedata
-import urllib.error
 import urllib.parse
-import urllib.request
 from functools import lru_cache
 from pathlib import Path
 
@@ -220,6 +219,15 @@ def layout(text, cols, rows):
     return []
 
 
+class LyricsHTTPError(Exception):
+    """HTTP status and retry headers without a response file object."""
+
+    def __init__(self, code, headers):
+        super().__init__(f"Lyrics service HTTP {code}")
+        self.code = code
+        self.headers = headers
+
+
 class Stream:
     """Poll local Spotify playback, fetch timed text once per track off the UI thread."""
 
@@ -316,22 +324,32 @@ class Stream:
         return (artist, title, album, length), float(position or 0) / 1000000, status
 
     def request(self, path, query=None):
-        url = "https://lrclib.net/api/" + path
+        if not re.fullmatch(r"(?:get(?:/[0-9]+)?|v2/search)", path):
+            raise ValueError("Unexpected lyrics API path")
+        target = "/api/" + path
         if query:
-            url += "?" + urllib.parse.urlencode(query)
-        request = urllib.request.Request(
-            url,
-            headers={
-                "User-Agent": f"SpotifyBlockLyrics/{__version__} (https://github.com/szen1zzz/spotify-block-lyrics)"
-            },
-        )
+            target += "?" + urllib.parse.urlencode(query)
+        connection = http.client.HTTPSConnection("lrclib.net", timeout=10)
         try:
-            with urllib.request.urlopen(request, timeout=10) as response:
-                return json.loads(response.read(2_000_000))
-        except urllib.error.HTTPError as error:
-            if error.code == 404:
+            connection.request(
+                "GET",
+                target,
+                headers={
+                    "User-Agent": f"SpotifyBlockLyrics/{__version__} (https://github.com/szen1zzz/spotify-block-lyrics)",
+                    "Accept": "application/json",
+                },
+            )
+            response = connection.getresponse()
+            if response.status == 404:
                 return None
-            raise
+            if response.status != 200:
+                raise LyricsHTTPError(response.status, dict(response.getheaders()))
+            payload = response.read(2_000_001)
+            if len(payload) > 2_000_000:
+                raise ValueError("Lyrics response exceeds the size limit")
+            return json.loads(payload)
+        finally:
+            connection.close()
 
     def fetch(self, key):
         artist, title, album, length = key
@@ -373,7 +391,7 @@ class Stream:
                     else "LRCLIB has no timed lyrics for this version; Spotify may have them"
                 )
                 self.results.put((key, [], status, 0))
-        except urllib.error.HTTPError as error:
+        except LyricsHTTPError as error:
             if error.code == 429:
                 try:
                     delay = max(60, float(error.headers.get("Retry-After", "60")))

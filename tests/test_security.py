@@ -57,24 +57,42 @@ class SecurityProperties(unittest.TestCase):
                     return super().read(size)
 
             response = BoundedResponse(json.dumps({"id": 1}).encode())
-            with patch.object(
-                r.urllib.request, "urlopen", return_value=response
-            ) as request:
-                data = stream.request(
-                    "get",
-                    {"artist_name": "TEST ARTIST", "track_name": "SYNTHETIC TEXT"},
-                )
+            response.status = 200
+            with patch.object(r.http.client, "HTTPSConnection") as factory:
+                connection = factory.return_value
+                connection.getresponse.return_value = response
+                data = stream.request("get", {"track_name": "SYNTHETIC TEXT"})
             self.assertEqual(data, {"id": 1})
             self.assertGreater(response.read_limit, 0)
-            self.assertLessEqual(response.read_limit, 2_000_000)
-            parameters = request.call_args
-            self.assertTrue(
-                parameters.args[0].full_url.startswith("https://lrclib.net/api/")
-            )
-            self.assertEqual(parameters.kwargs["timeout"], 10)
-            headers = dict(parameters.args[0].header_items())
-            self.assertNotIn("Authorization", headers)
-            self.assertNotIn("Cookie", headers)
+            self.assertLessEqual(response.read_limit, 2_000_001)
+            factory.assert_called_once_with("lrclib.net", timeout=10)
+            arguments = connection.request.call_args
+            self.assertEqual(arguments.args[0], "GET")
+            self.assertTrue(arguments.args[1].startswith("/api/get?"))
+            self.assertNotIn("Authorization", arguments.kwargs["headers"])
+            self.assertNotIn("Cookie", arguments.kwargs["headers"])
+            connection.close.assert_called_once()
+
+    def test_redirects_and_unexpected_api_paths_are_rejected(self):
+        with (
+            tempfile.TemporaryDirectory() as folder,
+            patch.object(Path, "home", return_value=Path(folder)),
+        ):
+            stream = r.Stream()
+            with patch.object(r.http.client, "HTTPSConnection") as factory:
+                with self.assertRaises(ValueError):
+                    stream.request("https://example.invalid/unexpected")
+                factory.assert_not_called()
+                response = SimpleNamespace(
+                    status=302,
+                    reason="Found",
+                    getheaders=lambda: [("Location", "https://example.invalid/")],
+                )
+                factory.return_value.getresponse.return_value = response
+                with self.assertRaises(r.LyricsHTTPError):
+                    stream.request("get")
+                self.assertEqual(factory.return_value.request.call_count, 1)
+                factory.return_value.close.assert_called_once()
 
     def test_calibration_files_stay_in_application_config_directory(self):
         with (

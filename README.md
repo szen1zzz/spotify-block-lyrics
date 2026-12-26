@@ -102,6 +102,8 @@ Word timing data stored only in LRCLIB's separate Lyricsfile format is not curre
 
 Read the [security and data flow documentation](docs/security.md) for application permissions, network access, local storage, and release verification commands. Version 0.2.1 introduces build attestations. [Report vulnerabilities privately](https://github.com/szen1zzz/spotify-block-lyrics/security/advisories/new) using the [security policy](SECURITY.md).
 
+The current dependency audit reports a Pillow ImageMath advisory with no listed patch at assessment time. This application does not use that operation. A narrowly scoped exception, its expiration, and the raw reporting policy are documented in [the advisory assessment](docs/dependency-exceptions.md).
+
 Automated scans and provenance are evidence with defined limits. No independent security audit has been completed or claimed. External reviewers can use the [review guide](docs/review-guide.md).
 
 ## Privacy and network access
