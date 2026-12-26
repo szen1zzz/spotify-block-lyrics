@@ -1,6 +1,7 @@
 # Spotify Block Lyrics
 
 ![Tests](https://github.com/szen1zzz/spotify-block-lyrics/actions/workflows/tests.yml/badge.svg)
+![Security checks](https://github.com/szen1zzz/spotify-block-lyrics/actions/workflows/security.yml/badge.svg)
 ![License](https://img.shields.io/badge/license-MIT-526479)
 ![Platform](https://img.shields.io/badge/platform-Linux-526479)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-526479)
@@ -96,6 +97,12 @@ Spotify provides playback metadata to this application through MPRIS. Lyrics com
 Explicit word timestamps in enhanced LRC text are preserved when supplied. When only line timestamps are available, the application estimates word durations using syllable counts and punctuation. This is a text based approximation and does not analyse the audio. The status line identifies estimated timing. Manual calibration changes the overall offset; it cannot correct every individual word within a line.
 
 Word timing data stored only in LRCLIB's separate Lyricsfile format is not currently parsed. A record without usable timed LRC text cannot provide synchronized words through this version.
+
+## Security and verification
+
+Read the [security and data flow documentation](docs/security.md) for application permissions, network access, local storage, and release verification commands. Version 0.2.1 introduces build attestations. [Report vulnerabilities privately](https://github.com/szen1zzz/spotify-block-lyrics/security/advisories/new) using the [security policy](SECURITY.md).
+
+Automated scans and provenance are evidence with defined limits. No independent security audit has been completed or claimed. External reviewers can use the [review guide](docs/review-guide.md).
 
 ## Privacy and network access
 

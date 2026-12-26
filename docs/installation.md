@@ -20,9 +20,9 @@ Download the appropriate files from [GitHub Releases](https://github.com/szen1zz
 
 | Asset | Purpose |
 | :--- | :--- |
-| `spotify-block-lyrics_0.2.0-1_all.deb` | Native installation on supported Debian, Ubuntu, and Parrot OS systems |
-| `spotify_block_lyrics-0.2.0-py3-none-any.whl` | Python package for use with pipx |
-| `spotify_block_lyrics-0.2.0.tar.gz` | Python source distribution, including the Nix definition and packaging instructions |
+| `spotify-block-lyrics_0.2.1-1_all.deb` | Native installation on supported Debian, Ubuntu, and Parrot OS systems |
+| `spotify_block_lyrics-0.2.1-py3-none-any.whl` | Python package for use with pipx |
+| `spotify_block_lyrics-0.2.1.tar.gz` | Python source distribution, including the Nix definition and packaging instructions |
 | GitHub Source code archives | Complete repository snapshot at the release tag |
 | `SHA256SUMS` | Checksums for uploaded release assets |
 
@@ -34,7 +34,7 @@ Download the Debian package into a directory, open a terminal there, and run:
 
 ```bash
 sudo apt update
-sudo apt install ./spotify-block-lyrics_0.2.0-1_all.deb
+sudo apt install ./spotify-block-lyrics_0.2.1-1_all.deb
 spotify-block-lyrics
 ```
 
@@ -52,7 +52,7 @@ Use the same Debian package:
 
 ```bash
 sudo apt update
-sudo apt install ./spotify-block-lyrics_0.2.0-1_all.deb
+sudo apt install ./spotify-block-lyrics_0.2.1-1_all.deb
 spotify-block-lyrics
 ```
 
@@ -64,7 +64,7 @@ For Parrot systems based on Debian 13:
 
 ```bash
 sudo apt update
-sudo apt install ./spotify-block-lyrics_0.2.0-1_all.deb
+sudo apt install ./spotify-block-lyrics_0.2.1-1_all.deb
 spotify-block-lyrics
 ```
 
@@ -78,7 +78,7 @@ This route isolates Python dependencies from the system Python environment:
 sudo apt update
 sudo apt install pipx playerctl fontconfig fonts-dejavu-core
 pipx ensurepath
-pipx install ./spotify_block_lyrics-0.2.0-py3-none-any.whl
+pipx install ./spotify_block_lyrics-0.2.1-py3-none-any.whl
 ```
 
 Open a new terminal if necessary, then run:

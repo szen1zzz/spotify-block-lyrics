@@ -9,3 +9,5 @@ Before submitting changes, run:
 ```bash
 python3 -m unittest discover -s tests -v
 ```
+
+Independent security reviews are welcome. Use [the review guide](docs/review-guide.md) and [the security policy](SECURITY.md). An acknowledgment or passing scan must not be presented as an independent audit.
