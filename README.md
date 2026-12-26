@@ -5,7 +5,7 @@
 ![Platform](https://img.shields.io/badge/platform-Linux-526479)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-526479)
 ![Stars](https://img.shields.io/github/stars/szen1zzz/spotify-block-lyrics?style=flat)
-![Repository views](https://komarev.com/ghpvc/?username=szen1zzz.spotify-block-lyrics&label=Repository%20views&color=526479&style=flat)
+![Repository views](https://komarev.com/ghpvc/?username=szen1zzz-spotify-block-lyrics&label=Repository%20views&color=526479&style=flat)
 
 A terminal application that displays Spotify lyrics as individual words composed of solid block characters. Letter shapes adapt to the available terminal space without requiring fullscreen mode.
 
