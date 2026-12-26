@@ -9,6 +9,7 @@
 | Authentication | Does not request Spotify passwords, session cookies, API tokens, or GitHub credentials |
 | Local subprocesses | Invokes playerctl, Fontconfig, and a selected terminal executable through argument arrays; application code does not invoke a shell |
 | Local storage | Saves timing offsets under `~/.config/spotify-block-lyrics/sync-offsets.json` |
+| Appearance storage | Saves only the selected RGB color to `~/.config/spotify-block-lyrics/appearance.json` |
 | Stored metadata | Calibration keys include artist, title, and album; these can reveal tracks for which timing was adjusted |
 | Font access | Reads an installed font or the local font selected through `SPOTIFY_BLOCK_LYRICS_FONT` |
 | Startup behavior | Does not install a background service, automatic updater, login startup entry, or network listener |
@@ -39,7 +40,7 @@ This confirms agreement with the checksum list. It does not independently establ
 Use the official GitHub CLI to verify the wheel's build provenance:
 
 ```bash
-gh attestation verify spotify_block_lyrics-0.2.1-py3-none-any.whl \
+gh attestation verify spotify_block_lyrics-0.3.0-py3-none-any.whl \
   --repo szen1zzz/spotify-block-lyrics \
   --signer-workflow szen1zzz/spotify-block-lyrics/.github/workflows/packages.yml
 ```
@@ -47,7 +48,7 @@ gh attestation verify spotify_block_lyrics-0.2.1-py3-none-any.whl \
 The same verification applies to the Debian package:
 
 ```bash
-gh attestation verify spotify-block-lyrics_0.2.1-1_all.deb \
+gh attestation verify spotify-block-lyrics_0.3.0-1_all.deb \
   --repo szen1zzz/spotify-block-lyrics \
   --signer-workflow szen1zzz/spotify-block-lyrics/.github/workflows/packages.yml
 ```
@@ -55,7 +56,7 @@ gh attestation verify spotify-block-lyrics_0.2.1-1_all.deb \
 To inspect the attested source commit and workflow details:
 
 ```bash
-gh attestation verify spotify_block_lyrics-0.2.1.tar.gz \
+gh attestation verify spotify_block_lyrics-0.3.0.tar.gz \
   --repo szen1zzz/spotify-block-lyrics \
   --signer-workflow szen1zzz/spotify-block-lyrics/.github/workflows/packages.yml \
   --format json

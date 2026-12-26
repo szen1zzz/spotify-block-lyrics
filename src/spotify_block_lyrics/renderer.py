@@ -17,6 +17,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from . import __version__
+from .appearance import ColorMenu, color_attribute, load_color, save_color
 
 try:
     from PIL import Image, ImageDraw, ImageFont
@@ -619,12 +620,12 @@ def main(screen):
     except curses.error:
         pass
     screen.timeout(40)
-    attribute = curses.A_BOLD
     if curses.has_colors():
         curses.start_color()
         curses.use_default_colors()
-        curses.init_pair(1, curses.COLOR_RED, -1)
-        attribute |= curses.color_pair(1)
+    selected_color = load_color()
+    attribute = color_attribute(selected_color)
+    color_menu = ColorMenu()
     stream = Stream()
     stream.start()
     current = ""
@@ -640,7 +641,7 @@ def main(screen):
                 current, status = event
             h, w = screen.getmaxyx()
             state = (current, status, h, w, stream.offset())
-            if state != last:
+            if state != last and not color_menu.active:
                 screen.erase()
                 art = layout(current, w, max(1, h - 2))
                 top = max(0, (h - 2 - len(art)) // 2)
@@ -660,7 +661,7 @@ def main(screen):
                         max(0, h - 1),
                         0,
                         (
-                            f"{stream.offset():+.2f}s | +/-: sync | 0: reset | Q: exit | "
+                            f"{stream.offset():+.2f}s | C: colors | +/-: sync | Q: exit | "
                             + hint
                         )[: max(0, w - 1)],
                         max(0, w - 1),
@@ -670,7 +671,24 @@ def main(screen):
                     pass
                 screen.refresh()
                 last = state
+            if color_menu.active:
+                color_menu.draw(screen)
             key = screen.getch()
+            if color_menu.active:
+                chosen = color_menu.handle(key)
+                if chosen is not None:
+                    selected_color = chosen
+                    attribute = color_attribute(chosen)
+                    try:
+                        save_color(chosen)
+                    except OSError:
+                        status = "Color applied; preference could not be saved"
+                last = None
+                continue
+            if key in [ord("c"), ord("C")]:
+                color_menu.active = True
+                last = None
+                continue
             if key in [ord("q"), ord("Q"), 27]:
                 break
             if key in [ord("r"), ord("R")]:

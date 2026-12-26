@@ -1,0 +1,32 @@
+# Local source build for Arch Linux and Manjaro.
+pkgname=spotify-block-lyrics
+pkgver=0.3.0
+pkgrel=1
+pkgdesc='Individual Spotify lyrics words in adaptive terminal block lettering'
+arch=('any')
+url='https://github.com/szen1zzz/spotify-block-lyrics'
+license=('MIT')
+depends=('python>=3.10' 'python-pillow>=10' 'playerctl' 'fontconfig' 'ttf-dejavu')
+optdepends=('xterm: separate terminal window launcher')
+options=('!strip')
+source=()
+sha256sums=()
+
+check() {
+  cd "$startdir/../.."
+  PYTHONPATH=src python -m unittest discover -s tests -v
+}
+
+package() {
+  local project_root
+  project_root="$(realpath "$startdir/../..")"
+  install -dm755 "$pkgdir/usr/lib/spotify-block-lyrics"
+  python - "$project_root/src/spotify_block_lyrics" "$pkgdir/usr/lib/spotify-block-lyrics/spotify_block_lyrics" <<'PY'
+import shutil, sys
+shutil.copytree(sys.argv[1], sys.argv[2], ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
+PY
+  install -Dm755 "$project_root/packaging/arch/launcher.py" "$pkgdir/usr/bin/spotify-block-lyrics"
+  install -Dm644 "$project_root/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 "$project_root/README.md" "$pkgdir/usr/share/doc/$pkgname/README.md"
+  install -Dm644 "$project_root/packaging/spotify-block-lyrics.desktop" "$pkgdir/usr/share/applications/spotify-block-lyrics.desktop"
+}

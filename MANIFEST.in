@@ -1,6 +1,6 @@
 include SECURITY.md LICENSE CONTRIBUTORS.md CONTRIBUTING.md CHANGELOG.md default.nix
 recursive-include docs *.md
-recursive-include packaging *.py
+recursive-include packaging *.py PKGBUILD *.desktop
 recursive-include tests *.py
 recursive-include assets *.gif
 recursive-include .github/workflows *.yml

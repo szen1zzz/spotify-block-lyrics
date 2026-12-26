@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0
+
+Adds a saved terminal color menu with presets and custom RGB input. Adds Manjaro documentation, a native pacman package definition, and Arch and Manjaro container checks.
+
 ## 0.2.1
 
 Adds release build provenance, security and privacy documentation, private vulnerability reporting, dependency updates, CodeQL, Bandit, dependency auditing, and pinned workflow actions. Independent security review remains outstanding.

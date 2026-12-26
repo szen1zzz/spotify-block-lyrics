@@ -2,7 +2,7 @@
 
 pkgs.python3Packages.buildPythonApplication {
   pname = "spotify-block-lyrics";
-  version = "0.2.1";
+  version = "0.3.0";
   pyproject = true;
 
   src = pkgs.lib.cleanSourceWith {

@@ -32,6 +32,7 @@ def terminal_command(command):
         ),
         ("kitty", ["--title", "Spotify Block Lyrics", "--"]),
         ("alacritty", ["--title", "Spotify Block Lyrics", "-e"]),
+        ("konsole", ["--separate", "-e"]),
         (
             "xterm",
             [

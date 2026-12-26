@@ -74,12 +74,12 @@ jobs:
         run: |
           cat /etc/os-release
           python3 packaging/build_deb.py
-          apt-get install -y --no-install-recommends ./dist/spotify-block-lyrics_0.2.1-1_all.deb
+          apt-get install -y --no-install-recommends ./dist/spotify-block-lyrics_0.3.0-1_all.deb
       - name: Test installed package
         run: |
           spotify-block-lyrics --version
           python3 -m unittest discover -s tests -v
-          dpkg-deb --info dist/spotify-block-lyrics_0.2.1-1_all.deb
+          dpkg-deb --info dist/spotify-block-lyrics_0.3.0-1_all.deb
       - name: Attest Debian package
         id: provenance
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
@@ -116,4 +116,58 @@ jobs:
         with:
           name: nix-build-result
           path: nix-result.txt
+          if-no-files-found: error
+
+  pacman-package:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+      artifact-metadata: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: manjaro
+            image: manjarolinux/base:latest
+          - label: arch
+            image: archlinux:base-devel
+    container: ${{ matrix.image }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Install distribution dependencies
+        run: |
+          pacman -Syu --noconfirm --needed base-devel python python-pillow playerctl fontconfig ttf-dejavu
+          useradd -m builder
+          chown -R builder:builder "$GITHUB_WORKSPACE"
+      - name: Build native package
+        run: |
+          cat /etc/os-release
+          su builder -c "cd '$GITHUB_WORKSPACE/packaging/arch' && makepkg --noconfirm --cleanbuild"
+          mkdir -p dist
+          cp packaging/arch/*.pkg.tar.zst dist/
+          pacman -U --noconfirm dist/*.pkg.tar.zst
+      - name: Test installed package
+        run: |
+          spotify-block-lyrics --version
+          PYTHONPATH=/usr/lib/spotify-block-lyrics python -m unittest discover -s tests -v
+      - name: Attest native package
+        id: provenance
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-path: dist/*.pkg.tar.zst
+      - name: Preserve native attestation bundle
+        if: steps.provenance.outcome == 'success'
+        env:
+          BUNDLE_PATH: ${{ steps.provenance.outputs.bundle-path }}
+          PACKAGE_LABEL: ${{ matrix.label }}
+        run: cp "$BUNDLE_PATH" "dist/pacman-$PACKAGE_LABEL-provenance.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: pacman-${{ matrix.label }}
+          path: dist/*
           if-no-files-found: error

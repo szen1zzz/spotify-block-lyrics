@@ -8,7 +8,8 @@
 | Ubuntu 24.04 and 26.04 | Debian package or pipx | Python 3.10 or later |
 | Parrot OS based on Debian 13 | Debian package or pipx | Python 3.10 or later; system Pillow 10 or later |
 | NixOS | Build the included Nix package | Nixpkgs with Python 3.10 or later, setuptools 77 or later, and Pillow 10 or later |
-| Arch Linux | pipx from source | Python, playerctl, and a suitable font |
+| Arch Linux | Native pacman package, local PKGBUILD, or pipx | Python, playerctl, and a suitable font |
+| Manjaro | Native pacman package, local PKGBUILD, or pipx | Python 3.10 or later, Pillow 10 or later, and playerctl |
 
 A running Spotify desktop client in the same graphical session is required for playback synchronization. Web playback is not currently supported. The application uses MPRIS through playerctl and does not request Spotify credentials.
 
@@ -20,10 +21,11 @@ Download the appropriate files from [GitHub Releases](https://github.com/szen1zz
 
 | Asset | Purpose |
 | :--- | :--- |
-| `spotify-block-lyrics_0.2.1-1_all.deb` | Native installation on supported Debian, Ubuntu, and Parrot OS systems |
-| `spotify_block_lyrics-0.2.1-py3-none-any.whl` | Python package for use with pipx |
-| `spotify_block_lyrics-0.2.1.tar.gz` | Python source distribution, including the Nix definition and packaging instructions |
+| `spotify-block-lyrics_0.3.0-1_all.deb` | Native installation on supported Debian, Ubuntu, and Parrot OS systems |
+| `spotify_block_lyrics-0.3.0-py3-none-any.whl` | Python package for use with pipx |
+| `spotify_block_lyrics-0.3.0.tar.gz` | Python source distribution, including the Nix definition and packaging instructions |
 | GitHub Source code archives | Complete repository snapshot at the release tag |
+| `spotify-block-lyrics-0.3.0-1-any.pkg.tar.zst` | Native pacman package for Arch Linux and Manjaro |
 | `SHA256SUMS` | Checksums for uploaded release assets |
 
 The Debian package contains architecture independent Python code. Python, Pillow, and playerctl are installed by the target system's package manager. This is not a standalone executable or an embedded Python distribution.
@@ -34,7 +36,7 @@ Download the Debian package into a directory, open a terminal there, and run:
 
 ```bash
 sudo apt update
-sudo apt install ./spotify-block-lyrics_0.2.1-1_all.deb
+sudo apt install ./spotify-block-lyrics_0.3.0-1_all.deb
 spotify-block-lyrics
 ```
 
@@ -52,7 +54,7 @@ Use the same Debian package:
 
 ```bash
 sudo apt update
-sudo apt install ./spotify-block-lyrics_0.2.1-1_all.deb
+sudo apt install ./spotify-block-lyrics_0.3.0-1_all.deb
 spotify-block-lyrics
 ```
 
@@ -64,7 +66,7 @@ For Parrot systems based on Debian 13:
 
 ```bash
 sudo apt update
-sudo apt install ./spotify-block-lyrics_0.2.1-1_all.deb
+sudo apt install ./spotify-block-lyrics_0.3.0-1_all.deb
 spotify-block-lyrics
 ```
 
@@ -78,7 +80,7 @@ This route isolates Python dependencies from the system Python environment:
 sudo apt update
 sudo apt install pipx playerctl fontconfig fonts-dejavu-core
 pipx ensurepath
-pipx install ./spotify_block_lyrics-0.2.1-py3-none-any.whl
+pipx install ./spotify_block_lyrics-0.3.0-py3-none-any.whl
 ```
 
 Open a new terminal if necessary, then run:
@@ -136,6 +138,37 @@ sudo nixos-rebuild switch
 
 The Spotify client must be installed separately in the graphical session. The source expression is a package definition, not an operating system image.
 
+## Manjaro
+
+Download the native pacman package from Releases. Install it through pacman:
+
+```bash
+sudo pacman -Syu
+sudo pacman -U ./spotify-block-lyrics-0.3.0-1-any.pkg.tar.zst
+spotify-block-lyrics
+```
+
+The package keeps its private Python files in a version independent application directory. Dependencies come from your distribution's repositories. Do not mix Arch repositories into Manjaro. The package is built and tested in the official Manjaro base container; this does not verify Spotify playback in every Manjaro desktop environment.
+
+To build locally from source:
+
+```bash
+sudo pacman -Syu --needed base-devel python python-pillow playerctl fontconfig ttf-dejavu git
+git clone https://github.com/szen1zzz/spotify-block-lyrics.git
+cd spotify-block-lyrics/packaging/arch
+makepkg -si
+```
+
+For an isolated Python installation instead:
+
+```bash
+sudo pacman -Syu --needed python python-pipx playerctl fontconfig ttf-dejavu
+pipx install ./spotify_block_lyrics-0.3.0-py3-none-any.whl
+pipx ensurepath
+```
+
+Do not use `sudo pip` or disable Python's externally managed environment protection.
+
 ## Arch Linux
 
 ```bash
@@ -154,7 +187,7 @@ By default, the application uses the existing terminal window. To request a sepa
 spotify-block-lyrics --window
 ```
 
-Supported launchers include URxvt, Kitty, Alacritty, and XTerm. Install one of these if a supported terminal is not already present. Fullscreen mode is not required.
+Supported launchers include URxvt, Kitty, Alacritty, Konsole, and XTerm. Install one of these if a supported terminal is not already present. Fullscreen mode is not required.
 
 To explicitly select a font:
 

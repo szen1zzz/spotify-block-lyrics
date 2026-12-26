@@ -31,11 +31,11 @@ The demonstration uses synthetic text. It does not contain song lyrics or audio.
 
 Linux, Python 3.10 or later, Spotify desktop, playerctl, a terminal with UTF 8 support, and an active desktop session bus are required. Internet access is required to retrieve lyrics. Pillow is installed as a Python dependency. A bold monospaced font such as Noto Sans Mono is recommended.
 
-The window launcher supports URxvt, Kitty, Alacritty, and XTerm. A separate terminal installation is unnecessary when running inside an existing terminal.
+The window launcher supports URxvt, Kitty, Alacritty, Konsole, and XTerm. A separate terminal installation is unnecessary when running inside an existing terminal.
 
 ## Installation
 
-Installation instructions are available for [Debian, Ubuntu, Parrot OS, NixOS, and Arch Linux](docs/installation.md). Download packages and source archives from [Releases](https://github.com/szen1zzz/spotify-block-lyrics/releases).
+Installation instructions are available for [Debian, Ubuntu, Parrot OS, NixOS, Arch Linux, and Manjaro](docs/installation.md). Download packages and source archives from [Releases](https://github.com/szen1zzz/spotify-block-lyrics/releases).
 
 On Arch Linux, install the system requirements:
 
@@ -87,8 +87,13 @@ The application does not modify desktop shortcuts, display settings, window mana
 | + or = | Display words 100 milliseconds earlier |
 | Minus | Display words 100 milliseconds later |
 | 0 | Reset the timing adjustment for the current track |
+| C | Open the color menu; select a preset or enter a custom RGB color |
 
 Timing adjustments are saved on normal exit in `~/.config/spotify-block-lyrics/sync-offsets.json`.
+
+## Appearance
+
+Press C to open the color menu. Use the arrow keys to select a preset and Enter to apply it. Choose Custom RGB to enter a hexadecimal color. Escape returns to playback. The choice is saved in `~/.config/spotify-block-lyrics/appearance.json`. Terminal palettes may approximate RGB colors.
 
 ## Synchronization accuracy
 

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Spotify Block Lyrics
+Comment=Individual words in adaptive block lettering
+Exec=spotify-block-lyrics --window
+Icon=utilities-terminal
+Terminal=false
+Categories=AudioVideo;Audio;
