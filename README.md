@@ -120,6 +120,11 @@ Automated tests use synthetic text and mocked playback responses. They do not re
 
 The application source is distributed under the MIT License. Spotify, LRCLIB, installed fonts, and retrieved lyrics retain their respective ownership and terms. Spotify Block Lyrics is an independent project and is not affiliated with Spotify.
 
-## Acknowledgment
+## Contributors
 
-ChatGPT assisted with application implementation, documentation, test preparation, and repository presentation. The project is maintained by szen1zzz.
+| Contributor | Contribution |
+| :--- | :--- |
+| [szen1zzz](https://github.com/szen1zzz) | Project direction, feature requirements, testing, and maintenance |
+| [ChatGPT and Codex](https://openai.com/codex/) by OpenAI | AI assistance with implementation, documentation, automated tests, and repository presentation |
+
+See [CONTRIBUTORS.md](CONTRIBUTORS.md) for attribution details.
