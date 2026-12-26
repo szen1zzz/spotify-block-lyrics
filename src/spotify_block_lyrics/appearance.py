@@ -116,9 +116,9 @@ class ColorMenu:
             return None
         if key in [27, ord("c"), ord("C")]:
             self.active = False
-        elif key in [curses.KEY_UP, ord("k")]:
+        elif key in [curses.KEY_UP, ord("k"), ord("w"), ord("W")]:
             self.selection = (self.selection - 1) % (len(PRESETS) + 1)
-        elif key in [curses.KEY_DOWN, ord("j")]:
+        elif key in [curses.KEY_DOWN, ord("j"), ord("s"), ord("S")]:
             self.selection = (self.selection + 1) % (len(PRESETS) + 1)
         elif key in [10, 13, curses.KEY_ENTER]:
             if self.selection == len(PRESETS):
@@ -144,7 +144,7 @@ class ColorMenu:
                 ("> " if i == self.selection else "  ") + name
                 for i, (name, _) in enumerate(PRESETS + [("Custom RGB", "")])
             ]
-            lines += ["", "Up / Down: select   Enter: apply", "Escape: return"]
+            lines += ["", "W / S or arrows: select   Enter: apply", "Escape: return"]
         top = max(0, (height - len(lines)) // 2)
         left = max(0, (width - min(42, width)) // 2)
         for index, line in enumerate(lines):

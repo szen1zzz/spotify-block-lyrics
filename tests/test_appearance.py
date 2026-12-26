@@ -34,6 +34,16 @@ class AppearanceTests(unittest.TestCase):
         self.assertEqual(menu.handle(10), PRESETS[1][1])
         self.assertFalse(menu.active)
 
+    def test_letter_navigation(self):
+        menu = ColorMenu()
+        menu.active = True
+        menu.handle(ord("s"))
+        self.assertEqual(menu.selection, 1)
+        menu.handle(ord("W"))
+        self.assertEqual(menu.selection, 0)
+        menu.handle(ord("S"))
+        self.assertEqual(menu.handle(10), PRESETS[1][1])
+
     def test_custom_hex_and_cancel(self):
         menu = ColorMenu()
         menu.active = True

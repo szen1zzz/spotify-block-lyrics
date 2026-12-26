@@ -93,7 +93,7 @@ Timing adjustments are saved on normal exit in `~/.config/spotify-block-lyrics/s
 
 ## Appearance
 
-Press C to open the color menu. Use the arrow keys to select a preset and Enter to apply it. Choose Custom RGB to enter a hexadecimal color. Escape returns to playback. The choice is saved in `~/.config/spotify-block-lyrics/appearance.json`. Terminal palettes may approximate RGB colors.
+Press C to open the color menu. Use W and S or the arrow keys to select a preset and Enter to apply it. Choose Custom RGB to enter a hexadecimal color. Escape returns to playback. The choice is saved in `~/.config/spotify-block-lyrics/appearance.json`. Terminal palettes may approximate RGB colors.
 
 ## Synchronization accuracy
 
